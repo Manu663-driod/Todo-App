@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List App</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f9f9f9;
+      display: flex;
+      flex-direction: column;   /* ✅ make body vertical layout */
+      min-height: 100vh;
+      margin: 0;                /* ✅ remove default margins */
+      align-items: center;
+    }
+
+    .container {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      width: 400px;
+      margin-top: 40px;   /* spacing from top */
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    #taskInput {
+      width: 70%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      outline: none;
+      transition: border 0.3s ease;
+    }
+
+    #taskInput:focus {
+      border: 1px solid #4e9af1;
+    }
+
+    #addTaskBtn {
+      padding: 10px 16px;
+      margin-left: 8px;
+      margin-top: 10px;
+      background: #4e9af1;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    #addTaskBtn:hover {
+      background: #2f7de0;
+      transform: scale(1.05);
+    }
+
+    #filterCompletedBtn {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      background: #eee;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    #filterCompletedBtn:hover {
+      background: #ddd;
+    }
+
+    #taskList {
+      margin-top: 20px;
+    }
+
+    .task {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f1f5ff;
+      padding: 12px 15px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      opacity: 0;
+      transform: translateY(15px);
+      animation: fadeInUp 0.4s forwards;
+    }
+
+    .task span {
+      flex-grow: 1;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .task button {
+      margin-left: 10px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      font-size: 13px;
+    }
+
+    .task button:hover {
+      transform: scale(1.05);
+    }
+
+    .task button:first-of-type {
+      background: #58d68d;
+      color: white;
+    }
+
+    .task button:first-of-type:hover {
+      background: #42b97e;
+    }
+
+    .task button:last-of-type {
+      background: #e74c3c;
+      color: white;
+    }
+
+    .task button:last-of-type:hover {
+      background: #c0392b;
+    }
+
+    footer {
+      margin-top: auto;   /* ✅ pushes footer to bottom */
+      width: 100%;
+      padding: 15px;
+      background: #f0f9ff;
+      border-top: 3px solid #4e9af1;
+      text-align: center;
+      font-size: 14px;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ========= RESPONSIVE ENHANCEMENTS ========= */
+
+/* Tablet-ish and down */
+@media (max-width: 768px) {
+  .container {
+    width: 92%;
+    padding: 20px;
+    margin-top: 24px;
+  }
+
+  h1 {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  /* Input + button stack nicely */
+  #taskInput {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  #addTaskBtn {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  #filterCompletedBtn {
+    padding: 12px;
+  }
+
+  .task {
+    padding: 12px;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .task {
+    /* let items wrap and align cleanly */
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;                 /* spacing between rows/columns */
+  }
+
+  .task span {
+    flex: 1 1 100%;           /* text takes full row */
+    margin-bottom: 2px;
+  }
+
+  /* Two buttons side-by-side with a clear gap */
+  .task button {
+    flex: 1 1 calc(50% - 6px);
+    margin-left: 0;           /* reset desktop margin-left */
+    padding: 10px 12px;       /* better tap target */
+    font-size: 14px;
+  }
+
+  .task button + button {
+    margin-left: 12px;        /* ✅ visible gap between Complete & Delete */
+  }
+
+  footer {
+    font-size: 13px;
+    padding: 12px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  h1 {
+    font-size: 20px;
+  }
+
+  /* Stack buttons vertically when space is tiny */
+  .task button {
+    flex-basis: 100%;
+  }
+
+  .task button + button {
+    margin-left: 0;           /* remove horizontal gap */
+    margin-top: 7px;          /* ✅ vertical gap between buttons */
+  }
+
+  #addTaskBtn, #filterCompletedBtn {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+
+  </style>
+</head>
+
+<body>
+    <h2>Add your Task and Access Anytime</h2>
+  <div class="container">
+    <h1>To-Do List</h1>
+    <input type="text" id="taskInput" placeholder="Enter task...">
+    <button id="addTaskBtn">Add Task</button>
+    <div id="taskList"></div>
+    <button id="filterCompletedBtn">Show Completed Tasks</button>
+  </div>
+
+  <footer>
+    <p>
+      ✅ This To-Do List app saves your tasks in your browser’s local storage.<br>
+      Your tasks will not be lost even if you refresh or close the page.<br>
+      You can mark tasks as complete, undo them, or delete them anytime.
+    </p>
+  </footer>
+
+  <script src="to-do-list.js"></script>
+</body>
+</html>
